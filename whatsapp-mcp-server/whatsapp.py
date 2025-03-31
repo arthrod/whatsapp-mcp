@@ -684,7 +684,7 @@ def send_message(recipient: str, message: str) -> Tuple[bool, str]:
             "message": message
         }
         
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=60)
         
         # Check if the request was successful
         if response.status_code == 200:
